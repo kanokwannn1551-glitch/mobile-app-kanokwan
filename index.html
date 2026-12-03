@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="description" content="ระบบจัดการสต็อกสินค้า (เดโม Frontend)" />
+    <title>เข้าสู่ระบบ · ระบบจัดการสต็อกสินค้า</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body data-page="login">
+    <a class="skip-link" href="#loginForm">ข้ามไปยังแบบฟอร์มเข้าสู่ระบบ</a>
+
+    <main class="auth" id="main">
+      <div class="auth__brand">
+        <div class="auth__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8.5v7a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4a2 2 0 0 1-1-1.7v-7" />
+            <path d="m3.3 8.6 7.7-4.4a2 2 0 0 1 2 0l7.7 4.4" />
+            <path d="m3.5 8 8.5 4.8L20.5 8" />
+            <path d="M12 12.8V21" />
+          </svg>
+        </div>
+        <h1 class="auth__title">ระบบจัดการสต็อกสินค้า</h1>
+        <p class="auth__subtitle">Inventory Management System · Mobile Web App</p>
+      </div>
+
+      <section class="card auth__card" aria-labelledby="loginHeading">
+        <h2 class="sr-only" id="loginHeading">เข้าสู่ระบบ</h2>
+
+        <form id="loginForm" class="stack" novalidate>
+          <div class="field" data-field="username">
+            <label class="field__label" for="username">
+              ชื่อผู้ใช้งาน <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="input"
+              id="username"
+              name="username"
+              type="text"
+              inputmode="text"
+              autocomplete="username"
+              placeholder="กรอกชื่อผู้ใช้งาน"
+              aria-describedby="username-error"
+              required
+            />
+            <p class="field__error" id="username-error" data-error></p>
+          </div>
+
+          <div class="field" data-field="password">
+            <label class="field__label" for="password">
+              รหัสผ่าน <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="input"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="กรอกรหัสผ่าน"
+              aria-describedby="password-error"
+              required
+            />
+            <p class="field__error" id="password-error" data-error></p>
+          </div>
+
+          <p class="alert alert--danger u-hidden" id="loginError" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+            <span data-error-text></span>
+          </p>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            เข้าสู่ระบบ
+          </button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-accounts__title">บัญชีสำหรับทดลอง (คลิกเพื่อกรอกอัตโนมัติ)</p>
+          <div class="demo-accounts__list" id="demoAccounts"></div>
+        </div>
+      </section>
+
+      <p class="u-xs u-muted u-center">
+        ตัวอย่างเพื่อการศึกษา · ยังไม่มี Backend/ฐานข้อมูล รหัสผ่านเป็นข้อมูลจำลอง
+      </p>
+    </main>
+
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/validate.js"></script>
+    <script src="js/pages/login.js"></script>
+  </body>
+</html>

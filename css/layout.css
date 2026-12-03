@@ -1,0 +1,314 @@
+/* ==========================================================================
+   layout.css — App shell, App bar, Tab bar (bottom nav), Grid
+   --------------------------------------------------------------------------
+   Mobile-first:  < 900px  = bottom tab bar
+                  >= 900px = sidebar ซ้าย (แท็บเล็ตแนวนอน / เดสก์ท็อป)
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100dvh;
+}
+
+/* --------------------------------------------------------------------------
+   App bar (หัวจอ)
+   -------------------------------------------------------------------------- */
+
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: var(--safe-t);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.appbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--appbar-h);
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.appbar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* ปุ่มย้อนกลับ: 44x44 ตามขนาดนิ้วมือ */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: var(--c-text-2);
+  transition: background var(--dur) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--c-surface-2);
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   Main content
+   -------------------------------------------------------------------------- */
+
+.app-main {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--sp-4) var(--sp-4)
+    calc(var(--tabbar-h) + var(--safe-b) + var(--sp-5));
+}
+
+.page-head {
+  display: grid;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-4);
+}
+
+.page-head h2 {
+  font-size: var(--fs-xl);
+}
+
+.page-head p {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.section {
+  margin-top: var(--sp-5);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.section__title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.section__link {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom tab bar (mobile)
+   -------------------------------------------------------------------------- */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 2px;
+  height: calc(var(--tabbar-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-top: 1px solid var(--c-border);
+}
+
+.tabbar__brand {
+  display: none;
+}
+
+.tabbar__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 2px;
+  color: var(--c-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color var(--dur) var(--ease);
+}
+
+.tabbar__item svg {
+  width: 23px;
+  height: 23px;
+}
+
+.tabbar__item[aria-current="page"] {
+  color: var(--c-primary);
+}
+
+/* แถบสีเล็ก ๆ บนไอคอนที่กำลัง aktif */
+.tabbar__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--c-primary);
+}
+
+.tabbar__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop / tablet แนวนอน — เปลี่ยน tab bar เป็น sidebar
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 900px) {
+  .app-shell {
+    padding-left: 248px;
+  }
+
+  .appbar__inner {
+    max-width: 840px;
+  }
+
+  .app-main {
+    max-width: 840px;
+    padding-bottom: var(--sp-7);
+  }
+
+  .tabbar {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    width: 248px;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--sp-1);
+    padding: var(--sp-4) var(--sp-3);
+    border-top: 0;
+    border-right: 1px solid var(--c-border);
+    background: var(--c-surface);
+  }
+
+  .tabbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3) var(--sp-5);
+    font-weight: 700;
+    color: var(--c-text);
+  }
+
+  .tabbar__brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--c-primary);
+    color: #fff;
+  }
+
+  .tabbar__brand-text {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .tabbar__brand-text small {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--c-muted);
+  }
+
+  .tabbar__item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--sp-3);
+    min-height: 46px;
+    padding: 0 var(--sp-3);
+    border-radius: var(--r-md);
+    font-size: var(--fs-md);
+  }
+
+  .tabbar__item:hover {
+    background: var(--c-surface-2);
+  }
+
+  .tabbar__item[aria-current="page"] {
+    background: var(--c-primary-50);
+    color: var(--c-primary-700);
+  }
+
+  .tabbar__item[aria-current="page"]::before {
+    display: none;
+  }
+
+  .tabbar__item svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Grid ช่วยจัดวางการ์ด
+   -------------------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .grid--2 {
+    grid-template-columns: 1fr;
+  }
+}

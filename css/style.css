@@ -1,0 +1,430 @@
+/**
+ * ====================================================================
+ * ระบบจัดการสต็อกสินค้า (Inventory Management System)
+ * File: css/style.css
+ * Theme: Sky Blue Pastel Theme (ตามดีไซน์รูปภาพต้นแบบ)
+ * ====================================================================
+ */
+
+:root {
+    /* Brand Sky Blue Theme Colors */
+    --primary-blue: #0066cc;
+    --primary-blue-dark: #004c99;
+    --primary-blue-light: #e0f0ff;
+    --primary-blue-hover: #0055aa;
+
+    /* Backgrounds */
+    --bg-page-gradient: linear-gradient(180deg, #d8eeff 0%, #c4e4ff 40%, #b2d9ff 100%);
+    --bg-card: #ffffff;
+    --bg-card-blue: #e0f2fe;
+    --bg-card-green: #dcfce7;
+    --bg-card-purple: #ede9fe;
+    --bg-card-indigo: #e0e7ff;
+    --bg-card-pink: #fce7f3;
+    --bg-card-orange: #ffedd5;
+
+    /* Semantic Status Colors */
+    --status-green: #22c55e;
+    --status-red: #ef4444;
+    --status-orange: #f97316;
+    --status-blue: #0284c7;
+
+    /* Text Colors */
+    --text-navy: #092c4c;
+    --text-navy-light: #1e3a8a;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --text-white: #ffffff;
+
+    /* Borders */
+    --border-blue: #93c5fd;
+    --border-blue-dark: #60a5fa;
+    --border-soft: #e2e8f0;
+
+    /* Dimensions */
+    --header-height: 56px;
+    --bottom-dock-height: 54px;
+    --max-content-width: 440px;
+    
+    /* Radii */
+    --radius-pill: 9999px;
+    --radius-card: 22px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 14px rgba(0, 102, 204, 0.08);
+    --shadow-card: 0 6px 18px rgba(0, 60, 130, 0.09);
+    --shadow-dock: 0 8px 24px rgba(0, 80, 180, 0.28);
+}
+
+/* Reset & Global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Sarabun", "Kanit", "Noto Sans Thai", Helvetica, Arial, sans-serif;
+    background-color: #dbeafe;
+    color: var(--text-dark);
+    line-height: 1.45;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Outer Container (Desktop & Tablet Presentation) */
+.app-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    background: radial-gradient(circle at top, #e0f2fe 0%, #cbd5e1 100%);
+}
+
+/* Phone Mockup Shell */
+.app-shell {
+    position: relative;
+    width: 100%;
+    max-width: var(--max-content-width);
+    height: 880px;
+    max-height: 94vh;
+    background: var(--bg-page-gradient);
+    border-radius: 44px;
+    border: 9px solid #0f172a;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Dynamic Island Notch at Top */
+.phone-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 106px;
+    height: 28px;
+    background-color: #000000;
+    border-radius: var(--radius-pill);
+    z-index: 150;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Prototype Warning Banner */
+.prototype-notice-banner {
+    position: relative;
+    z-index: 120;
+    background: rgba(255, 251, 235, 0.95);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid #fef08a;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #92400e;
+}
+
+.prototype-notice-banner span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+}
+
+.reset-mock-link {
+    font-weight: 700;
+    color: #b45309;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.72rem;
+}
+
+/* Top App Bar (Header) */
+.app-header {
+    position: relative;
+    z-index: 110;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    padding-top: 14px;
+    background: transparent;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-title-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.header-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-navy);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.2px;
+}
+
+.header-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: var(--text-navy);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.header-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.05);
+}
+
+.header-icon-btn:active {
+    transform: scale(0.95);
+}
+
+.header-badge-bell {
+    position: relative;
+}
+
+.header-badge-dot {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    background-color: var(--status-red);
+    border-radius: 50%;
+    border: 1.5px solid white;
+}
+
+/* Main Content Area */
+.app-main {
+    flex: 1;
+    padding: 12px 16px;
+    padding-bottom: 80px; /* Space for dock & bottom illustration */
+    overflow-y: auto;
+    position: relative;
+    z-index: 10;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 102, 204, 0.2) transparent;
+}
+
+.app-main::-webkit-scrollbar {
+    width: 4px;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 102, 204, 0.2);
+    border-radius: 4px;
+}
+
+/* View Containers (Single Page Application) */
+.app-view {
+    display: none;
+    animation: viewFadeIn 0.22s ease-out;
+}
+
+.app-view.active {
+    display: block;
+}
+
+@keyframes viewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Bottom Warehouse Illustration Vector Background */
+.warehouse-bottom-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+/* Floating Bottom Navigation Dock (ตามรูป 3 หน้า 2 และ 3) */
+.bottom-dock {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 340px;
+    height: var(--bottom-dock-height);
+    background: linear-gradient(135deg, #0284c7 0%, #0066cc 100%);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-dock);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 10px;
+    z-index: 100;
+}
+
+.dock-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.dock-item.active, .dock-item:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dock-item-icon {
+    font-size: 1.05rem;
+}
+
+/* Drawer / Side Navigation Menu */
+.drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(9, 44, 76, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.app-drawer {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 310;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    transition: left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+}
+
+.drawer-backdrop.open .app-drawer {
+    left: 0;
+}
+
+.drawer-header {
+    background: linear-gradient(135deg, #0066cc 0%, #0284c7 100%);
+    color: white;
+    padding: 24px 18px 18px 18px;
+}
+
+.drawer-logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.drawer-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.drawer-user-info {
+    font-size: 0.8rem;
+    color: #dbeafe;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 8px;
+    margin-top: 6px;
+}
+
+.drawer-menu {
+    list-style: none;
+    padding: 12px 10px;
+    flex: 1;
+}
+
+.drawer-menu-item {
+    margin-bottom: 4px;
+}
+
+.drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+}
+
+.drawer-link:hover, .drawer-link.active {
+    background-color: var(--primary-blue-light);
+    color: var(--primary-blue);
+}
+
+.drawer-link-icon {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+}
+
+.drawer-footer {
+    padding: 14px;
+    border-top: 1px solid var(--border-soft);
+    background-color: #f8fafc;
+}

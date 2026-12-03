@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>หน้าหลัก · ระบบจัดการสต็อกสินค้า</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+
+    <!-- กันหน้า: ต้องมี session ก่อนวาดหน้า -->
+    <script src="js/guard.js"></script>
+  </head>
+
+  <body data-page="dashboard">
+    <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+    <div class="app-shell">
+      <header class="appbar" id="appbar" role="banner"></header>
+
+      <main class="app-main" id="main">
+        <div class="page-head">
+          <h2>สวัสดี, <span id="userName">ผู้ใช้</span></h2>
+          <p id="todayLabel"></p>
+        </div>
+
+        <section class="stats" id="stats" aria-label="ภาพรวมสต็อกสินค้า"></section>
+
+        <section class="section" id="lowStockSection">
+          <div class="section__head">
+            <h3 class="section__title">สินค้าใกล้หมด</h3>
+            <a class="section__link" href="low-stock.html">ดูทั้งหมด →</a>
+          </div>
+          <div class="list" id="lowStockList" aria-live="polite"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h3 class="section__title">เมนูหลัก</h3>
+          </div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <section class="section">
+          <div class="card card--flat">
+            <div class="card__head">
+              <h3 class="card__title">เคลื่อนไหวล่าสุด</h3>
+              <a class="section__link" href="reports.html">รายงาน →</a>
+            </div>
+            <div class="timeline" id="recentMovements"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
+    </div>
+
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/validate.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+  </body>
+</html>
